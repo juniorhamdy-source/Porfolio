@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hamdy KOUNTA | Portfolio</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --dark: #020617;
+      --light: #f8fafc;
+      --gray: #94a3b8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: var(--dark);
+      color: var(--light);
+      display: flex;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 260px;
+      height: 100vh;
+      background: #020617;
+      border-right: 1px solid #1e293b;
+      padding: 30px 20px;
+      position: fixed;
+    }
+
+    .profile {
+      text-align: center;
+    }
+
+    .profile img {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--primary);
+    }
+
+    .profile h2 {
+      margin-top: 15px;
+      font-size: 18px;
+    }
+
+    .socials {
+      margin: 15px 0;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .socials a {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #020617;
+      border: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--light);
+      transition: 0.3s;
+    }
+
+    .socials a:hover {
+      background: var(--primary);
+    }
+
+    .menu {
+      margin-top: 40px;
+    }
+
+    .menu a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 15px;
+      margin-bottom: 10px;
+      color: var(--gray);
+      text-decoration: none;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    .menu a.active,
+    .menu a:hover {
+      background: rgba(37, 99, 235, 0.15);
+      color: var(--light);
+    }
+
+    /* MAIN */
+    .main {
+      margin-left: 260px;
+      width: calc(100% - 260px);
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 80px;
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      background: linear-gradient(120deg, #020617, #0f172a);
+    }
+
+    section {
+            min-height: auto; /* laisse la hauteur s’adapter au contenu */
+  padding: 50px 40px; /* réduit l’espace autour du contenu */
+   }
+
+   
+
+
+    .hero h1 {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+
+    .hero span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      color: var(--gray);
+      margin-bottom: 25px;
+      font-size: 18px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .btn {
+      padding: 14px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn.outline {
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .hero img {
+      max-width: 380px;
+      border-radius: 30px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
+
+    h2 {
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    p {
+      color: var(--gray);
+      max-width: 700px;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width: 900px) {
+      body { flex-direction: column; }
+      .sidebar { position: relative; width: 100%; height: auto; }
+      .main { margin-left: 0; width: 100%; }
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .hero img { margin: 30px auto; }
+      section { padding: 60px 30px; }
+      .buttons { justify-content: center; }
+    }
+      
+    /* PORTFOLIO */
+    .filters {
+      display: flex;
+      gap: 15px;
+      margin: 30px 0 40px;
+      flex-wrap: wrap;
+    }
+
+    .filters button {
+      padding: 10px 22px;
+      border-radius: 30px;
+      border: none;
+      background: #020617;
+      color: var(--gray);
+      cursor: pointer;
+      transition: 0.3s;
+      border: 1px solid #1e293b;
+    }
+
+    .filters button.active,
+    .filters button:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .portfolio-item {
+      overflow: hidden;
+      border-radius: 20px;
+      cursor: pointer;
+      background: #020617;
+      transition: transform 0.3s;
+    }
+
+    .portfolio-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .portfolio-item:hover img {
+      transform: scale(1.08);
+    }
+
+    .portfolio-item.hide {
+      display: none;
+    }
+
+  
+    /* ABOUT */
+    .about-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 50px;
+      align-items: center;
+      margin-top: 40px;
+    }
+
+    .about-image img {
+      width: 100%;
+      border-radius: 25px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .about-content h3 {
+      font-size: 26px;
+      margin-bottom: 15px;
+      color: var(--light);
+    }
+
+    .about-intro,
+    .about-ambition,
+    .about-footer {
+      color: var(--gray);
+      margin-bottom: 15px;
+      line-height: 1.7;
+      text-align: justify;
+    }
+
+    .about-infos ul {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 30px;
+      margin: 25px 0;
+      list-style: none;
+    }
+
+    .about-infos li {
+      color: var(--gray);
+      font-size: 15px;
+    }
+
+    .about-infos span {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    @media(max-width: 900px) {
+      .about-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .about-infos ul {
+        grid-template-columns: 1fr;
+      }
+    }
+
+  
+    /* SKILLS */
+    .skills-intro {
+      max-width: 700px;
+      color: var(--gray);
+      margin-bottom: 40px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px 50px;
+    }
+
+    .skill-title {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .bar {
+      width: 100%;
+      height: 8px;
+      background: #1e293b;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .bar div {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 10px;
+    }
+
+    @media(max-width: 900px) {
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Services */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.service-item {
+  background: #020617;
+  border: 1px solid #1e293b;
+  padding: 25px 20px;
+  border-radius: 15px;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.service-item i {
+  color: var(--primary);
+  margin-bottom: 15px;
+}
+
+.service-item h3 {
+  margin-bottom: 15px;
+  color: var(--light);
+  font-size: 20px;
+}
+
+.service-item p {
+  color: var(--gray);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.service-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3);
+}
+
+/* Responsive */
+@media(max-width: 900px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+    /* Wrapper deux colonnes */
+.profil-wrapper {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+/* Colonne */
+.profil-col {
+  flex: 1;
+  min-width: 280px;
+}
+
+/* Ligne verticale séparatrice */
+.profil-separator {
+  width: 2px;
+  background: var(--primary);
+}
+
+/* Titres et listes */
+.profil-col h3 {
+  margin-bottom: 15px;
+  color: var(--light);
+}
+
+.profil-col ul {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 25px;
+}
+
+.profil-col ul li {
+  margin-bottom: 10px;
+  color: var(--gray);
+}
+
+.profil-col ul li span {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* Responsive pour mobile */
+@media(max-width: 900px) {
+  .profil-wrapper {
+    flex-direction: column;
+  }
+  .profil-separator {
+    display: none;
+  }
+}
+
+
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="profile">
+      <img src="./kkk.jpg" >
+      <h2> HAMDY KOUNTA </h2>
+    </div>
+
+    <div class="socials">
+      <a href="https://www.facebook.com/share/1BwQ4wEvDa/"><i class="fab fa-facebook-f"></i></a>
+      <a href="c:\Users\USER\AppData\Local\Packages\5319275A.WhatsAppDesktop_cv1g1gvanyjgm\TempState\37D5BF2EBD34D49A3FA2D3F146486C0B\WhatsApp Image 2025-12-19 à 02.59.04_a4a1b7f3.jpg"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.linkedin.com/in/hamdy-kounta-b97a71245?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+
+    <nav class="menu">
+      <a href="#accueil" class="active"><i class="fas fa-house"></i> Accueil</a>
+      <a href="#apropos"><i class="fas fa-user"></i> À propos</a>
+      <a href="#resume"><i class="fas fa-file"></i> Résumé</a>
+      <a href="#portfolio"><i class="fas fa-briefcase"></i> Portfolio</a>
+      <a href="#services"><i class="fas fa-cogs"></i> Services</a>
+      <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- ACCUEIL -->
+    <section id="accueil" class="hero">
+      <div>
+        <h1> HAMDY <span>KOUNTA</span></h1>
+       <!-- <p id="typing"> Community Menager</p> -->
+        <div class="buttons">
+          <a href="#contact" class="btn primary">Me contacter</a>
+          <a href="#portfolio" class="btn outline">Voir portfolio</a>
+        </div>
+      </div>
+      <div>
+        <img src="./kkk.jpg" >
+      </div>
+    </section>
+
+    <section id="apropos">
+      <h2>À propos</h2>
+      <div class="about-wrapper">
+        <div class="about-image">
+          <img src="./kkk.jpg" >
+        </div>
+
+        <div class="about-content">
+          <h3>Comunity Menager</h3>
+          <p class="about-intro">
+            Je m’appelle Hamdy kounta, j’ai 26 ans. Vidéaste professionnel, je mets l’image au service de 
+            l’émotion, de la communication et de la valorisation des marques. À travers chaque projet, 
+            mon objectif est de raconter une histoire authentique, captivante et mémorable, capable de 
+            toucher le public et de transmettre un message fort. 
+            Spécialisé dans la création de contenus audiovisuels modernes et impactant, j’accompagne les 
+            entreprises, entrepreneurs, artistes et particuliers dans la réalisation de vidéos adaptées à leurs 
+            besoins et à leurs objectifs de communication.
+          </p>
+
+          <p class="about-ambition">
+            <strong>Mon ambition :</strong> accompagner mes clients dans la création d’identités visuelles fortes et de plateformes modernes adaptées à leurs objectifs.
+          </p>
+
+         <!-- <div class="about-infos">
+            <ul>
+              <li><span>Date de naissance :</span> 22 Aout 1999</li>
+              <li><span>Âge :</span> 26 ans</li>
+              <li><span>Site web :</span> www.example.com</li>
+              <li><span>Niveau :</span> Master</li>
+              <li><span>Téléphone :</span> +221 77 193 32 62</li>
+              <li><span>Email :</span> juniorhamdy@gmail.com</li>
+              <li><span>Lieu :</span> Dakar, Sénégal</li>
+              <li><span>Freelance :</span> Disponible</li>
+            </ul>
+          </div> -->
+
+          <p class="about-footer">
+            Je suis une personne autonome, motivé, polyvalent, fiable, et leadership
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPÉTENCES -->
+    <section id="competences">
+      <h2>Compétences principales</h2>
+      <p class="skills-intro">
+        Multimédia, internet et communication,
+        Vidéaste (montage vidéo, cadreur),
+        Marketing digital en communication,
+        Entreprenariat & leadership,
+        Management des réseaux sociaux</p>
+
+      <div class="skills-grid">
+        <div class="skill">
+          <div class="skill-title"><span>HTML</span><span>100%</span></div>
+          <div class="bar"><div style="width:100%"></div></div>
+        </div>
+        <div class="skill">
+          <div class="skill-title"><span>ILLUSTRATOR</span><span>80%</span></div>
+          <div class="bar"><div style="width:80%"></div></div>
+        </div>
+     <!--   <div class="skill">
+          <div class="skill-title"><span>CSS</span><span>90%</span></div>
+          <div class="bar"><div style="width:90%"></div></div>
+        </div>
+        <div class="skill">
+          <div class="skill-title"><span>WordPress / CMS</span><span>90%</span></div>
+          <div class="bar"><div style="width:90%"></div></div>
+        </div>
+        <div class="skill">
+          <div class="skill-title"><span>JavaScript</span><span>75%</span></div>
+          <div class="bar"><div style="width:75%"></div></div>
+        </div>
+        <div class="skill">
+          <div class="skill-title"><span>Photoshop</span><span>80%</span></div>
+          <div class="bar"><div style="width:80%"></div></div>
+        </div>-->
+      </div>
+      
+    </section>
+
+    <section id="profil">
+  <h2>CV</h2>
+
+  <div class="profil-wrapper">
+    <!-- Colonne gauche -->
+    <div class="profil-col">
+      <h3>Informations personnelles</h3>
+      <ul>
+        <li><span>Prénom et Nom :</span> Hamdy KOUNTA</li>
+        <li><span>Date de naissance :</span> 22/08/1999</li>
+        <li><span>Lieu de naissance :</span> NDIASSANE</li>
+        <li><span>Adresse :</span> Keur Masar</li>
+        <li><span>Email :</span> juniorhamdy@gmail.com</li>
+        <li><span>Mobile :</span> 77 193 32 62</li>
+        <li><span>Situation matrimoniale :</span> Marié</li>
+      </ul>
+
+      <h3>Diplômes</h3>
+      <ul>
+        <li>2020-2021 : Licence en multimédia, internet et communication</li>
+        <li>2016-2017 : Baccalauréat, Lycée Ababacar Sy de Tivaouane</li>
+        <li>2014-2015 : Brevet de fin d’études moyennes, CEM de NDIASSANE</li>
+        <li>2010-2011 : Certificat fin d’études élémentaires</li>
+      </ul>
+
+      <h3>Stage et Parcours</h3>
+      <ul>
+        <li>Vidéaste dans l’entreprise LATEF (Sucria)</li>
+        <li>Réalisateur d’émission, journal, reportage (EMQUIETE TV)</li>
+        <li>Création de contenu visuel (TVCOM)</li>
+        <li>Photographe (SAM PRODUCTION)</li>
+        <li>Coordinateur cellule culture et communication de Ndiassane</li>
+      </ul>
+    </div>
+
+    <!-- Ligne séparatrice -->
+    <div class="profil-separator"></div>
+
+    <!-- Colonne droite -->
+    <div class="profil-col">
+      <h3></h3>
+
+      <h3>Compétences</h3>
+      <ul>
+        <li>Bonne maîtrise des logiciels de montage (Premiere, Photoshop)</li>
+        <li>Capacité à réaliser des émissions, plateaux, journaux</li>
+        <li>Maîtrise des appareils photo et caméras</li>
+        <li>Gestion de la communication digitale</li>
+        <li>Travail sous pression</li>
+      </ul>
+
+      <h3>Langues</h3>
+      <ul>
+        <li>Français : lire, parler, écrire</li>
+        <li>Anglais : lire, parler, écrire</li>
+        <li>Arabe : lire</li>
+        <li>Wolof : lire, parler</li>
+        <li>Bambara : lire, parler</li>
+      </ul>
+
+      <h3>Centres d’intérêt & Activités extra-professionnelles</h3>
+      <ul>
+        <li>Écriture (films, théâtre)</li>
+        <li>Lecture</li>
+        <li>Sport</li>
+        <li>Réalisation, cadrage, photographie, infographie</li>
+        <li>Création de contenus audiovisuels</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+    <section id="portfolio">
+      <h2>Portfolio</h2>
+      <p>Projets & Références</p>
+
+      <!-- FILTRES -->
+      <div class="filters">
+        <button class="active" data-filter="all">Tous</button>
+        <button data-filter="affiche">Affiche</button>
+        <button data-filter="projet">Projet</button>
+        <button data-filter="prototype">Prototype</button>
+        <button data-filter="video">Shooting / Vidéo</button>
+      </div>
+
+      <!-- GRID -->
+      <div class="portfolio-grid">
+        <div class="portfolio-item affiche">
+          <img src="./1 AFFICHE.jpg" alt="Affiche">
+        </div>
+        <div class="portfolio-item affiche">
+          <img src="./jummah 03.jpg" alt="Affiche">
+        </div>
+        <div class="portfolio-item projet">
+          <img src="./jummah 2.jpg" alt="Projet">
+        </div>
+        <div class="portfolio-item prototype">
+          <img src="./jummah.jpg" alt="Prototype">
+        </div>
+        <div class="portfolio-item video">
+          <video width="200" height="400" controls>
+           <source src="./1010 (1).mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="portfolio-item video">
+          <video width="200" height="400" controls>
+           <source src="./1010 (1).mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <section id="services">
+  <h2>Services</h2>
+
+  <div class="services-grid">
+    <!-- Service 1 -->
+    <div class="service-item">
+      <i class="fas fa-object-group fa-2x"></i>
+      <h3>Maquettes UX/UI modernes</h3>
+      <p>Conception de maquettes UX/UI modernes et sur mesure, alliant esthétisme et ergonomie pour offrir une navigation intuitive et agréable à vos utilisateurs.</p>
+    </div>
+
+    <!-- Service 2 -->
+    <div class="service-item">
+      <i class="fas fa-redo fa-2x"></i>
+      <h3>Refonte graphique</h3>
+      <p>Modernisation et amélioration de l’apparence visuelle de votre site ou application afin de renforcer son impact, sa lisibilité et son attractivité auprès de vos visiteurs.</p>
+    </div>
+
+    <!-- Service 3 -->
+    <div class="service-item">
+      <i class="fas fa-paint-brush fa-2x"></i>
+      <h3>Logos, affiches, flyers</h3>
+      <p>Création de logos, affiches et flyers sur mesure pour valoriser votre image de marque et capter l’attention de votre public, avec des designs professionnels et percutants.</p>
+    </div>
+  </div>
+</section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Email : juniorhamdy@gmail.com<br>WhatsApp : +221 77 193 32 62</p>
+    </section>
+
+  </main>
+
+  <script>
+    const text = "Développeur web freelance & créateur de solutions digitales";
+    let i = 0;
+
+    function typing() {
+      if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typing, 70);
+      }
+    }
+    typing();
+
+    const links = document.querySelectorAll('.menu a');
+    links.forEach(link => {
+      link.addEventListener('click', () => {
+        links.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+      
+    // PORTFOLIO FILTER
+    const filterButtons = document.querySelectorAll('.filters button');
+    const items = document.querySelectorAll('.portfolio-item');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+
+        items.forEach(item => {
+          if (filter === 'all' || item.classList.contains(filter)) {
+            item.classList.remove('hide');
+          } else {
+            item.classList.add('hide');
+          }
+        });
+      });
+    });
+
+  </script>
+
+</body>
+</html>
